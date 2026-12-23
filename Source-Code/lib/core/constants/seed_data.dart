@@ -1,5 +1,6 @@
 import '../../models/authority.dart';
 import '../../models/obstacle_report.dart';
+import '../../services/authority_router.dart';
 
 /// Clearly labelled sample city data used on first launch (not live municipal data).
 abstract final class SeedData {

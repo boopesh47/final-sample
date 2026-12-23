@@ -118,21 +118,27 @@ class FixRateSummary {
 
   List<WardFixStats> sortedWards(FixRateSort sort) {
     final copy = List<WardFixStats>.from(wardStats);
-    switch (sort) {
-      case FixRateSort.fixRate:
-        copy.sort((a, b) =>
-            b.fixRatePercent.compareTo(a.fixRatePercent) ||
-            b.totalReports.compareTo(a.totalReports) ||
-            a.ward.compareTo(b.ward));
-      case FixRateSort.totalReports:
-        copy.sort((a, b) =>
-            b.totalReports.compareTo(a.totalReports) ||
-            b.fixRatePercent.compareTo(a.fixRatePercent));
-      case FixRateSort.avgDays:
-        copy.sort((a, b) =>
-            a.avgDaysToFix.compareTo(b.avgDaysToFix) ||
-            b.fixRatePercent.compareTo(a.fixRatePercent));
-    }
+    copy.sort((a, b) {
+      switch (sort) {
+        case FixRateSort.fixRate:
+          final rate = b.fixRatePercent.compareTo(a.fixRatePercent);
+          if (rate != 0) return rate;
+          final volume = b.totalReports.compareTo(a.totalReports);
+          if (volume != 0) return volume;
+          return a.ward.compareTo(b.ward);
+        case FixRateSort.totalReports:
+          final volume = b.totalReports.compareTo(a.totalReports);
+          if (volume != 0) return volume;
+          return b.fixRatePercent.compareTo(a.fixRatePercent);
+        case FixRateSort.avgDays:
+          final aNoFixes = a.fixedCount == 0;
+          final bNoFixes = b.fixedCount == 0;
+          if (aNoFixes != bNoFixes) return aNoFixes ? 1 : -1;
+          final days = a.avgDaysToFix.compareTo(b.avgDaysToFix);
+          if (days != 0) return days;
+          return b.fixRatePercent.compareTo(a.fixRatePercent);
+      }
+    });
     return copy;
   }
 

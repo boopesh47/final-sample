@@ -4,6 +4,32 @@ import 'package:access_map/core/constants/seed_data.dart';
 import 'package:access_map/models/authority.dart';
 import 'package:access_map/models/obstacle_report.dart';
 import 'package:access_map/services/report_repository.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Gives widget tests a phone-sized viewport so mobile layouts render fully.
+void setPhoneViewport(WidgetTester tester, {Size size = const Size(412, 915)}) {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+}
+
+/// Returns at most one match without throwing when nothing matches yet.
+/// Useful as a target for [WidgetTester.scrollUntilVisible].
+Finder firstOrNone(Finder base) => _FirstOrNoneFinder(base);
+
+class _FirstOrNoneFinder extends Finder {
+  _FirstOrNoneFinder(this.base);
+
+  final Finder base;
+
+  @override
+  String get description => 'first ${base.description}';
+
+  @override
+  Iterable<Element> findInCandidates(Iterable<Element> candidates) =>
+      base.evaluate().take(1);
+}
 
 /// In-memory preferences for widget and unit tests (no platform channels).
 class InMemoryPreferences implements AppPreferences {

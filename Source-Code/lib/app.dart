@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'core/theme/app_theme.dart';
+import 'models/obstacle_report.dart';
+import 'screens/activity_screen.dart';
+import 'screens/fix_rate_board_screen.dart';
+import 'screens/report_detail_screen.dart';
+import 'screens/report_form_screen.dart';
 import 'screens/reports_feed_screen.dart';
 import 'state/access_map_controller.dart';
 
@@ -21,7 +26,12 @@ class AccessMapApp extends StatelessWidget {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: controller.themeMode,
-          home: AccessMapShell(controller: controller),
+          home: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: AccessMapShell(controller: controller),
+            ),
+          ),
         );
       },
     );
@@ -43,6 +53,22 @@ class _AccessMapShellState extends State<AccessMapShell> {
 
   void _selectTab(int index) => setState(() => _selectedIndex = index);
 
+  void _openReport(ObstacleReport report) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: ReportDetailScreen(
+              controller: widget.controller,
+              reportId: report.id,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -54,10 +80,14 @@ class _AccessMapShellState extends State<AccessMapShell> {
             ReportsFeedScreen(
               controller: widget.controller,
               onGoToReportForm: () => _selectTab(1),
+              onReportTap: _openReport,
             ),
-            const _PlaceholderTab(title: 'Report', icon: Icons.add_a_photo_outlined),
-            const _PlaceholderTab(title: 'Board', icon: Icons.bar_chart),
-            const _PlaceholderTab(title: 'Activity', icon: Icons.history),
+            ReportFormScreen(controller: widget.controller),
+            FixRateBoardScreen(controller: widget.controller),
+            ActivityScreen(
+              controller: widget.controller,
+              onReportTap: _openReport,
+            ),
           ],
         ),
       ),
@@ -97,35 +127,6 @@ class _AccessMapShellState extends State<AccessMapShell> {
           : null,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       backgroundColor: scheme.surface,
-    );
-  }
-}
-
-class _PlaceholderTab extends StatelessWidget {
-  const _PlaceholderTab({required this.title, required this.icon});
-
-  final String title;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 48, color: Theme.of(context).colorScheme.primary),
-          const SizedBox(height: 12),
-          Text(
-            '$title screen',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'Implemented in the next milestone',
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-        ],
-      ),
     );
   }
 }

@@ -20,7 +20,7 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: isDark ? null : const Color(0xFFF3F7F6),
+      scaffoldBackgroundColor: isDark ? const Color(0xFF101716) : const Color(0xFFF3F7F6),
       appBarTheme: AppBarTheme(
         backgroundColor: isDark ? null : const Color(0xFFF3F7F6),
         foregroundColor: colorScheme.onSurface,
@@ -35,7 +35,7 @@ abstract final class AppTheme {
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
-        color: colorScheme.surfaceContainerLow,
+        color: isDark ? colorScheme.surfaceContainerHigh : colorScheme.surfaceContainerLow,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),

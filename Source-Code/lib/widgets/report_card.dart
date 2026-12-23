@@ -46,7 +46,6 @@ class ReportCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          minimumSize: const Size.fromHeight(48),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Row(

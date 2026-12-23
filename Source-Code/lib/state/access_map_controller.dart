@@ -85,7 +85,7 @@ class AccessMapController extends ChangeNotifier {
   Future<void> initialize() async {
     _themeMode = _readThemeMode(_preferences?.getString(themeKey));
     _offlineMode = _preferences?.getString(offlineKey) == 'true';
-    _reports = await repository.loadReports();
+    _reports = List<ObstacleReport>.from(await repository.loadReports());
     _authorities = await repository.loadAuthorities();
     _isLoading = false;
     notifyListeners();
@@ -219,7 +219,7 @@ class AccessMapController extends ChangeNotifier {
 
   Future<void> resetSampleData() async {
     await repository.resetToSampleData();
-    _reports = await repository.loadReports();
+    _reports = List<ObstacleReport>.from(await repository.loadReports());
     _authorities = await repository.loadAuthorities();
     _searchQuery = '';
     _categoryFilter = null;

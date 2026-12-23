@@ -17,6 +17,12 @@ Future<AccessMapController> _createController() async {
   return controller;
 }
 
+Future<void> _pumpFeed(WidgetTester tester, AccessMapController controller) async {
+  setPhoneViewport(tester);
+  await tester.pumpWidget(AccessMapApp(controller: controller));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   test('formatRelativeTime produces readable labels', () {
     final now = DateTime(2026, 12, 23, 12);
@@ -28,14 +34,18 @@ void main() {
 
   testWidgets('shows the four-tab shell and public reports feed', (tester) async {
     final controller = await _createController();
-    await tester.pumpWidget(AccessMapApp(controller: controller));
-    await tester.pumpAndSettle();
+    await _pumpFeed(tester, controller);
 
     expect(find.text('AccessMap'), findsOneWidget);
     expect(find.text('Public accessibility barrier tracker'), findsOneWidget);
     expect(find.text('Sample city data'), findsOneWidget);
     expect(find.text('Total reports'), findsOneWidget);
     expect(find.text('City fix rate'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      firstOrNone(find.byType(ReportCard)),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.byType(ReportCard), findsWidgets);
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.byType(NavigationDestination), findsNWidgets(4));
@@ -43,9 +53,10 @@ void main() {
 
   testWidgets('search narrows the public report feed', (tester) async {
     final controller = await _createController();
-    await tester.pumpWidget(AccessMapApp(controller: controller));
-    await tester.pumpAndSettle();
+    await _pumpFeed(tester, controller);
 
+    await tester.ensureVisible(find.byType(TextField).first);
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'Collapsed kerb ramp');
     await tester.pumpAndSettle();
 
@@ -56,9 +67,13 @@ void main() {
 
   testWidgets('category filter narrows the public report feed', (tester) async {
     final controller = await _createController();
-    await tester.pumpWidget(AccessMapApp(controller: controller));
-    await tester.pumpAndSettle();
+    await _pumpFeed(tester, controller);
 
+    await tester.scrollUntilVisible(
+      find.text('Lift'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Lift'));
     await tester.pumpAndSettle();
 
@@ -74,8 +89,7 @@ void main() {
 
   testWidgets('bottom navigation switches away from and back to Reports', (tester) async {
     final controller = await _createController();
-    await tester.pumpWidget(AccessMapApp(controller: controller));
-    await tester.pumpAndSettle();
+    await _pumpFeed(tester, controller);
 
     expect(find.text('AccessMap'), findsOneWidget);
     await tester.tap(find.text('Board'));

@@ -33,46 +33,50 @@ class ReportsFeedScreen extends StatelessWidget {
         return CustomScrollView(
           slivers: [
             SliverAppBar(
-              expandedHeight: 118,
+              expandedHeight: 130,
               pinned: true,
               automaticallyImplyLeading: false,
               foregroundColor: Colors.white,
               flexibleSpace: FlexibleSpaceBar(
-                titlePadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-                title: const Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'AccessMap',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Text(
-                      'Public accessibility barrier tracker',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: Colors.white.withValues(alpha: 0.85),
-                      ),
-                    ),
-                  ],
-                ),
-                background: Container(
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [AppTheme.seed, Color(0xFF129292)],
-                    ),
+                titlePadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                title: const Text(
+                  'AccessMap',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
                   ),
-                  child: const Align(
-                    alignment: Alignment.topRight,
-                    child: Padding(
-                      padding: EdgeInsets.all(18),
+                ),
+                background: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [AppTheme.seed, Color(0xFF129292)],
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: 16,
+                      bottom: 48,
+                      right: 72,
+                      child: Text(
+                        'Public accessibility barrier tracker',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.white.withValues(alpha: 0.9),
+                        ),
+                      ),
+                    ),
+                    const Positioned(
+                      right: 18,
+                      top: 18,
                       child: Icon(Icons.accessible, size: 48, color: Colors.white70),
                     ),
-                  ),
+                  ],
                 ),
               ),
             ),
@@ -220,6 +224,7 @@ class _InfoChip extends StatelessWidget {
     return Semantics(
       label: label,
       child: Container(
+        constraints: const BoxConstraints(maxWidth: 360),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: scheme.primaryContainer,
@@ -230,12 +235,16 @@ class _InfoChip extends StatelessWidget {
           children: [
             Icon(icon, size: 14, color: scheme.onPrimaryContainer),
             const SizedBox(width: 5),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: scheme.onPrimaryContainer,
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: scheme.onPrimaryContainer,
+                ),
               ),
             ),
           ],
