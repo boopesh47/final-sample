@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c25f6a4] - 2026-12-23 14:41:45 IST
+
+- **Progression**: `1303686` --> `cefa584` --> `c25f6a4`
+- **Old Commit Hash**: `1303686` (changelog commit: `cefa584`)
+- **New Commit Hash**: `c25f6a4`
+- **Timestamp (IST)**: `2026-12-23 14:41:45 IST`
+- **Commit Message**: `feat(m2): add public reports feed with KPI strip and filters`
+
+### Progression Summary
+Added ReportsFeedScreen as tab 1 with a gradient header, sample-data badges and a four-tile KPI summary strip.
+Implemented FilterBar with text search plus category and status filter chips, and accessible ReportCard tiles with photo/illustration thumbnails.
+Added widget_test.dart covering navigation shell, search, category filtering and relative time formatting.
+Flutter analyze/test were not run because Flutter is missing on this machine, and screenshot not captured.
+
+### Keylogger Report
+Latest log setup/keylogger/Windows/logs/2026-12-23__14-07-07.log grew to 2.8 KB (from 652 bytes at the previous commit).
+It records opening the screenshots folder in File Explorer, typing git_add variations in opencode/VS Code, and then typing ok.
+The ok approval matches this M2 feed checkpoint; no Chrome screenshot could be captured without Flutter.
+
+---
+
 ## [1303686] - 2026-12-23 14:27:48 IST
 
 - **Progression**: `7031a86` --> `b28c454` --> `1303686`
