@@ -72,9 +72,15 @@ class ReportsFeedScreen extends StatelessWidget {
                       ),
                     ),
                     const Positioned(
-                      right: 18,
-                      top: 18,
-                      child: Icon(Icons.accessible, size: 48, color: Colors.white70),
+                      right: 14,
+                      top: 12,
+                      child: Image(
+                        image: AssetImage('assets/images/logo.jpeg'),
+                        width: 56,
+                        height: 56,
+                        fit: BoxFit.contain,
+                        excludeFromSemantics: true,
+                      ),
                     ),
                   ],
                 ),
